@@ -1,733 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Browser Capabilities Test</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
-      background: #ffffff;
-      min-height: 100vh;
-      padding: 40px 20px;
-      line-height: 1.6;
-      color: #1e293b;
-    }
-    
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    
-    header {
-      margin-bottom: 40px;
-    }
-    
-    h1 {
-      font-size: 32px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    
-    header p {
-      font-size: 16px;
-      color: #64748b;
-      font-weight: 400;
-    }
-    
-    section {
-      margin-bottom: 32px;
-    }
-    
-    h2 {
-      color: #0f172a;
-      margin: 0 0 20px;
-      font-size: 20px;
-      font-weight: 600;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      margin: 8px 0;
-      background: rgba(248, 250, 252, 1);
-      border-radius: 8px;
-      border-left: 4px solid #cbd5e0;
-      transition: background 0.2s ease;
-    }
-    
-    li:hover {
-      background: rgba(248, 250, 252, 0.5);
-    }
-    
-    li.supported {
-      border-left-color: #10b981;
-      background: rgba(240, 253, 244, 1);
-    }
-    
-    li.supported:hover {
-      background: rgba(240, 253, 244, 0.5);
-    }
-    
-    li.not-supported {
-      border-left-color: #ef4444;
-      background: rgba(254, 242, 242, 1);
-    }
-    
-    li.not-supported:hover {
-      background: rgba(254, 242, 242, 0.5);
-    }
-    
-    .label {
-      font-weight: 500;
-      color: #1e293b;
-      font-size: 15px;
-    }
-    
-    .value {
-      color: #64748b;
-      text-align: right;
-      word-break: break-word;
-      max-width: 60%;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      justify-content: flex-end;
-      font-size: 14px;
-    }
-    
-    .status {
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 6px;
-      font-size: 11px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    
-    .status.yes {
-      background: #10b981;
-      color: white;
-      box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
-    }
-    
-    .status.no {
-      background: #ef4444;
-      color: white;
-      box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
-    }
-    
-    .loading {
-      color: #94a3b8;
-      font-style: italic;
-      font-size: 14px;
-    }
-    
-    .detail-text {
-      font-size: 11px;
-      opacity: 0.7;
-      margin-left: 4px;
-    }
-    
-    @media (max-width: 768px) {
-      body {
-        padding: 20px 10px;
-      }
-      
-      h1 {
-        font-size: 24px;
-      }
-      
-      li {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-      
-      .value {
-        max-width: 100%;
-        justify-content: flex-start;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser capability test</title>
+<meta name="claude:search" content="A one-page browser feature test. It runs over 120 feature-detection checks across HTML, CSS, JavaScript, graphics, storage, workers, device APIs and security, then shows a support score, environment details and per-category results. Filter by supported or missing features and copy a plain-text report. Similar to a compact HTML5 test or caniuse self-check, in a clean spec-sheet style with light and dark themes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%20fill='none'%20stroke='white'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='8'%20cy='8'%20r='8'%20fill='%232447d6'%20stroke='none'/%3E%3Cpath%20d='m4.5%208.5%202.5%202.5%204.5-5.5'/%3E%3C/svg%3E">
+<meta name="description" content="Checks which modern web platform features this browser supports. Runs entirely on your device.">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f5f8, #0e1319);
+  --surface: light-dark(#fff, #161d26);
+  --ink: light-dark(#16202b, #e5ebf2);
+  --muted: light-dark(#5a6878, #93a1b3);
+  --rule: light-dark(#d5dbe3, #2a3441);
+  --accent: light-dark(#2447d6, #8da6ff);
+  --good: light-dark(#17794a, #5fd39a);
+  --bad: light-dark(#b3362e, #ff8f85);
+  --bad-bg: light-dark(#fae6e3, #3a1b19);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, ::before, ::after { box-sizing: border-box; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+body {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+h1, h2 { margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.75rem); letter-spacing: -.02em; }
+hgroup p { margin: .6rem 0 0; color: var(--muted); }
+dt {
+  font: 500 .75rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-block: 1.5rem 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+#summary p { margin: 0; color: var(--muted); }
+#score { flex: 1 1 9rem; }
+svg { flex: none; width: 6rem; }
+circle { fill: none; stroke: var(--rule); stroke-width: 3; }
+#ring { stroke: var(--accent); stroke-linecap: round; }
+text { fill: currentColor; font-size: 9px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+strong { display: block; color: var(--ink); font-size: 2rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 1rem 1.5rem;
+  flex: 100%;
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+dd { margin: .2rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
+[data-term="User agent"] { grid-column: 1 / -1; }
+[data-term="User agent"] dd { font: .8125rem/1.5 var(--mono); color: var(--muted); }
+button {
+  min-width: 7.75rem;
+  padding: .5rem .9rem;
+  background: none;
+  border: 1px solid;
+  border-radius: 8px;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+fieldset { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: .5rem 0; border: 0; }
+legend, output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .9rem .4rem .7rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+label:has(:checked) { border-color: var(--ink); }
+input { margin: 0; accent-color: var(--accent); }
+@media (max-width: 30rem) {
+  fieldset { gap: .25rem; }
+  label { gap: .3rem; padding-inline: .5rem .65rem; font-size: .875rem; }
+}
+@supports (color: light-dark(red, red)) {
+  #filter { position: sticky; top: 0; background: var(--bg); }
+  #filter::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1.25rem;
+    background: linear-gradient(var(--bg), transparent);
+    pointer-events: none;
+  }
+}
+#note { margin: 1rem 0 0; color: var(--muted); font-size: .875rem; }
+
+#results { scroll-margin-top: 7.5rem; }
+#results section { margin-top: 2.5rem; }
+h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: .6rem;
+  border-bottom: 2px solid var(--ink);
+  font-size: 1.125rem;
+  letter-spacing: -.01em;
+}
+h2 span { font: 500 .8125rem var(--mono); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  column-gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: .55rem;
+  border-bottom: 1px solid var(--rule);
+}
+li span {
+  flex: none;
+  padding-block: .35rem;
+  color: var(--good);
+  font: 500 .75rem/1 var(--mono);
+}
+li span::before { content: "✓ " / ""; }
+[data-state="missing"] span { padding-inline: .6rem; border-radius: 999px; background: var(--bad-bg); color: var(--bad); }
+[data-state="missing"] span::before { content: "✕ " / ""; }
+
+[data-filter="supported"] [data-state="missing"],
+[data-filter="missing"] [data-state="supported"] { display: none; }
+[data-filter="supported"] section:not(:has([data-state="supported"])),
+[data-filter="missing"] section:not(:has([data-state="missing"])) { display: none; }
+</style>
+<noscript><style>#summary, #filter, #note { display: none; }</style></noscript>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>
-        <span role="img" aria-label="Search">🔍</span>
-        <span>Browser Capabilities Test</span>
-      </h1>
-      <p>Comprehensive analysis of browser features and API support</p>
-    </header>
 
-    <section>
-      <h2>Device Information</h2>
-      <ul>
-        <li>
-          <span class="label">User Agent</span>
-          <span class="value" id="userAgent"></span>
-        </li>
-        <li>
-          <span class="label">Platform</span>
-          <span class="value" id="platform"></span>
-        </li>
-        <li>
-          <span class="label">Hardware Concurrency (Cores)</span>
-          <span class="value" id="cores"></span>
-        </li>
-        <li>
-          <span class="label">Device Memory</span>
-          <span class="value" id="memory"></span>
-        </li>
-        <li>
-          <span class="label">Screen Resolution</span>
-          <span class="value" id="screen"></span>
-        </li>
-        <li>
-          <span class="label">Viewport Size</span>
-          <span class="value" id="viewport"></span>
-        </li>
-        <li>
-          <span class="label">Device Pixel Ratio</span>
-          <span class="value" id="pixelRatio"></span>
-        </li>
-        <li>
-          <span class="label">Touch Support</span>
-          <span class="value" id="touch"></span>
-        </li>
-        <li>
-          <span class="label">Max Touch Points</span>
-          <span class="value" id="maxTouchPoints"></span>
-        </li>
-        <li>
-          <span class="label">Connection Type</span>
-          <span class="value" id="connection"></span>
-        </li>
-      </ul>
-    </section>
+<header>
+  <hgroup>
+    <h1>Browser capability test</h1>
+    <p>Checks which modern web platform features this browser supports. Everything runs on your device.</p>
+  </hgroup>
+</header>
 
-    <section>
-      <h2>WebCodecs API</h2>
-      <ul>
-        <li id="videoEncoder">
-          <span class="label">VideoEncoder</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="videoDecoder">
-          <span class="label">VideoDecoder</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="encodedVideoChunk">
-          <span class="label">EncodedVideoChunk</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="audioEncoder">
-          <span class="label">AudioEncoder</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="audioDecoder">
-          <span class="label">AudioDecoder</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="encodedAudioChunk">
-          <span class="label">EncodedAudioChunk</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+<main>
+  <noscript><p>This page needs JavaScript to run its checks.</p></noscript>
 
-    <section>
-      <h2>WebRTC</h2>
-      <ul>
-        <li id="rtcPeerConnection">
-          <span class="label">RTCPeerConnection</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="getUserMedia">
-          <span class="label">getUserMedia (Camera/Mic)</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="getDisplayMedia">
-          <span class="label">getDisplayMedia (Screen Share)</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="dataChannel">
-          <span class="label">RTCDataChannel</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="rtcRtpTransceiver">
-          <span class="label">RTCRtpTransceiver</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+  <section id="summary" aria-label="Summary">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="15.9155"/>
+      <circle id="ring" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100" transform="rotate(-90 18 18)"/>
+      <text id="percent" x="18" y="18"></text>
+    </svg>
+    <p id="score"><strong id="tally"></strong> features supported</p>
+    <p>
+      <button type="button" id="copy">Copy report</button>
+      <output id="copy-status"></output>
+    </p>
+    <dl id="environment"></dl>
+  </section>
 
-    <section>
-      <h2>Media & Video</h2>
-      <ul>
-        <li id="mediaSource">
-          <span class="label">MediaSource Extensions (MSE)</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="mediaRecorder">
-          <span class="label">MediaRecorder</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="videoElement">
-          <span class="label">HTML5 Video Element</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="pictureInPicture">
-          <span class="label">Picture-in-Picture</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="imageCapture">
-          <span class="label">ImageCapture API</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+  <fieldset id="filter">
+    <legend>Filter results</legend>
+    <label><input type="radio" name="filter" id="filter-all" value="all" checked> All</label>
+    <label><input type="radio" name="filter" id="filter-supported" value="supported"> Supported</label>
+    <label><input type="radio" name="filter" id="filter-missing" value="missing"> Missing</label>
+  </fieldset>
 
-    <section>
-      <h2>Graphics</h2>
-      <ul>
-        <li id="canvas">
-          <span class="label">Canvas 2D</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="offscreenCanvas">
-          <span class="label">OffscreenCanvas</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="webgl">
-          <span class="label">WebGL</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="webgl2">
-          <span class="label">WebGL2</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="webgpu">
-          <span class="label">WebGPU</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+  <p id="note">Supported means the browser exposes the feature on this page. Using it can still require your permission. Missing can also mean the feature is blocked here, for example without HTTPS or inside an embedded page.</p>
 
-    <section>
-      <h2>Audio</h2>
-      <ul>
-        <li id="audioContext">
-          <span class="label">Web Audio API (AudioContext)</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="audioWorklet">
-          <span class="label">AudioWorklet</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="audioElement">
-          <span class="label">HTML5 Audio Element</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+  <div id="results"></div>
+</main>
 
-    <section>
-      <h2>Web Workers & Performance</h2>
-      <ul>
-        <li id="webWorkers">
-          <span class="label">Web Workers</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="sharedWorkers">
-          <span class="label">Shared Workers</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="serviceWorker">
-          <span class="label">Service Workers</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="webAssembly">
-          <span class="label">WebAssembly (WASM)</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="simd">
-          <span class="label">WebAssembly SIMD</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+<script type="module">
+const exists = (...names) => () => names.some(name => name in globalThis);
+const has = (object, key) => () => object != null && key in object;
+const method = (object, key) => () => typeof object?.[key] === 'function';
+const css = (property, value) => () => CSS.supports(property, value);
+const selector = text => () => CSS.supports(`selector(${text})`);
+const context = type => () => document.createElement('canvas').getContext(type) !== null;
+const plays = (tag, ...types) => () => types.some(type => document.createElement(tag).canPlayType(type) !== '');
+const stores = name => () => { globalThis[name].setItem('capability-test', ''); globalThis[name].removeItem('capability-test'); return true; };
 
-    <section>
-      <h2>Storage & Data</h2>
-      <ul>
-        <li id="localStorage">
-          <span class="label">localStorage</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="sessionStorage">
-          <span class="label">sessionStorage</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="indexedDB">
-          <span class="label">IndexedDB</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="cacheAPI">
-          <span class="label">Cache API</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="fileSystem">
-          <span class="label">File System Access API</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+const groups = {
+  'HTML and DOM': {
+    'Dialog element': exists('HTMLDialogElement'),
+    'Popover API': has(HTMLElement.prototype, 'popover'),
+    'Exclusive accordions (details name)': has(HTMLDetailsElement.prototype, 'name'),
+    'Inert attribute': has(HTMLElement.prototype, 'inert'),
+    'Custom elements': exists('customElements'),
+    'Shadow DOM': method(Element.prototype, 'attachShadow'),
+    'Declarative shadow DOM': has(HTMLTemplateElement.prototype, 'shadowRootMode'),
+    'Lazy-loaded images': has(HTMLImageElement.prototype, 'loading'),
+    'View transitions': has(document, 'startViewTransition'),
+    'Intersection Observer': exists('IntersectionObserver'),
+    'Resize Observer': exists('ResizeObserver'),
+    'Navigation API': exists('navigation'),
+    'Sanitizer (setHTML)': method(Element.prototype, 'setHTML'),
+    'Customizable select': css('appearance', 'base-select'),
+  },
+  'CSS': {
+    'Grid': css('display', 'grid'),
+    'Subgrid': css('grid-template-columns', 'subgrid'),
+    'Container queries': css('container-type', 'inline-size'),
+    ':has() selector': selector(':has(a)'),
+    'Nesting': selector('&'),
+    'Cascade layers': exists('CSSLayerBlockRule'),
+    '@scope': exists('CSSScopeRule'),
+    '@property': exists('CSSPropertyRule'),
+    '@starting-style': exists('CSSStartingStyleRule'),
+    'color-mix()': css('color', 'color-mix(in srgb, red, blue)'),
+    'OKLCH colors': css('color', 'oklch(60% 0.1 200)'),
+    'Relative color syntax': css('color', 'oklch(from red l c h)'),
+    'light-dark()': css('color', 'light-dark(#000, #fff)'),
+    'Dynamic viewport units': css('height', '100dvh'),
+    'text-wrap: balance': css('text-wrap', 'balance'),
+    'Anchor positioning': css('anchor-name', '--a'),
+    'Scroll-driven animations': css('animation-timeline', 'scroll()'),
+    'field-sizing': css('field-sizing', 'content'),
+    'Animate to auto (interpolate-size)': css('interpolate-size', 'allow-keywords'),
+    ':focus-visible': selector(':focus-visible'),
+  },
+  'JavaScript': {
+    'BigInt': exists('BigInt'),
+    'structuredClone': exists('structuredClone'),
+    'Array.prototype.at': method(Array.prototype, 'at'),
+    'Array copy methods (toSorted)': method(Array.prototype, 'toSorted'),
+    'Array.fromAsync': method(Array, 'fromAsync'),
+    'Object.groupBy': method(Object, 'groupBy'),
+    'Promise.withResolvers': method(Promise, 'withResolvers'),
+    'Promise.try': method(Promise, 'try'),
+    'Set methods (union)': method(Set.prototype, 'union'),
+    'Iterator helpers': method(globalThis.Iterator?.prototype, 'map'),
+    'RegExp.escape': method(RegExp, 'escape'),
+    'Float16Array': exists('Float16Array'),
+    'WeakRef': exists('WeakRef'),
+    'Temporal': exists('Temporal'),
+    'Intl.Segmenter': method(Intl, 'Segmenter'),
+    'Intl.DurationFormat': method(Intl, 'DurationFormat'),
+    'WebAssembly': exists('WebAssembly'),
+  },
+  'Graphics and media': {
+    'Canvas 2D': context('2d'),
+    'WebGL': context('webgl'),
+    'WebGL 2': context('webgl2'),
+    'WebGPU': has(navigator, 'gpu'),
+    'OffscreenCanvas': exists('OffscreenCanvas'),
+    'Wide-gamut canvas (Display P3)': () => document.createElement('canvas').getContext('2d', {colorSpace: 'display-p3'}).getContextAttributes().colorSpace === 'display-p3',
+    'Web Animations': method(Element.prototype, 'animate'),
+    'Web Audio': exists('AudioContext', 'webkitAudioContext'),
+    'WebCodecs': exists('VideoDecoder'),
+    'Media Source Extensions': exists('MediaSource', 'ManagedMediaSource'),
+    'Media Session': has(navigator, 'mediaSession'),
+    'Picture-in-Picture': has(document, 'pictureInPictureEnabled'),
+    'H.264 video': plays('video', 'video/mp4; codecs="avc1.42E01E"'),
+    'VP9 video': plays('video', 'video/webm; codecs="vp09.00.10.08"'),
+    'AV1 video': plays('video', 'video/mp4; codecs="av01.0.05M.08"'),
+    'Opus audio': plays('audio', 'audio/webm; codecs="opus"', 'audio/ogg; codecs="opus"'),
+  },
+  'Storage and network': {
+    'Local storage': stores('localStorage'),
+    'Session storage': stores('sessionStorage'),
+    'IndexedDB': exists('indexedDB'),
+    'Cache API': exists('caches'),
+    'Origin private file system': method(navigator.storage, 'getDirectory'),
+    'Fetch': exists('fetch'),
+    'Streams': exists('ReadableStream'),
+    'Compression Streams': exists('CompressionStream'),
+    'AbortSignal.timeout': method(AbortSignal, 'timeout'),
+    'WebSocket': exists('WebSocket'),
+    'WebTransport': exists('WebTransport'),
+    'Server-sent events': exists('EventSource'),
+    'Beacon': method(navigator, 'sendBeacon'),
+    'Broadcast Channel': exists('BroadcastChannel'),
+    'WebRTC': exists('RTCPeerConnection'),
+  },
+  'Workers and performance': {
+    'Web Workers': exists('Worker'),
+    'Shared Workers': exists('SharedWorker'),
+    'Service Workers': has(navigator, 'serviceWorker'),
+    'Worklets (CSS Paint)': has(CSS, 'paintWorklet'),
+    'SharedArrayBuffer': () => new WebAssembly.Memory({initial: 0, maximum: 0, shared: true}).buffer.constructor.name === 'SharedArrayBuffer',
+    'Scheduler (postTask)': method(globalThis.scheduler, 'postTask'),
+    'scheduler.yield': method(globalThis.scheduler, 'yield'),
+    'requestIdleCallback': exists('requestIdleCallback'),
+    'Performance Observer': exists('PerformanceObserver'),
+    'Web Locks': has(navigator, 'locks'),
+    'Speculation rules': () => HTMLScriptElement.supports('speculationrules'),
+  },
+  'Device and input': {
+    'Pointer events': exists('PointerEvent'),
+    'Gamepad': method(navigator, 'getGamepads'),
+    'Async clipboard': has(navigator, 'clipboard'),
+    'Fullscreen': () => document.fullscreenEnabled ?? document.webkitFullscreenEnabled,
+    'Web Share': method(navigator, 'share'),
+    'Geolocation': has(navigator, 'geolocation'),
+    'Camera and microphone': method(navigator.mediaDevices, 'getUserMedia'),
+    'Screen capture': method(navigator.mediaDevices, 'getDisplayMedia'),
+    'Notifications': exists('Notification'),
+    'Push': exists('PushManager'),
+    'Screen Wake Lock': has(navigator, 'wakeLock'),
+    'Vibration': method(navigator, 'vibrate'),
+    'Device orientation': exists('DeviceOrientationEvent'),
+    'File System Access': exists('showOpenFilePicker'),
+    'EyeDropper': exists('EyeDropper'),
+    'Speech synthesis': exists('speechSynthesis'),
+    'Speech recognition': exists('SpeechRecognition', 'webkitSpeechRecognition'),
+    'Web Bluetooth': has(navigator, 'bluetooth'),
+    'WebUSB': has(navigator, 'usb'),
+    'Web Serial': has(navigator, 'serial'),
+    'WebHID': has(navigator, 'hid'),
+    'Web MIDI': method(navigator, 'requestMIDIAccess'),
+    'WebXR': has(navigator, 'xr'),
+  },
+  'Security and identity': {
+    'Web Crypto': has(crypto, 'subtle'),
+    'crypto.randomUUID': method(crypto, 'randomUUID'),
+    'Passkeys (WebAuthn)': exists('PublicKeyCredential'),
+    'Credential Management': has(navigator, 'credentials'),
+    'Permissions API': has(navigator, 'permissions'),
+    'Trusted Types': exists('trustedTypes'),
+    'Payment Request': exists('PaymentRequest'),
+  },
+};
 
-    <section>
-      <h2>Network & Communication</h2>
-      <ul>
-        <li id="webSockets">
-          <span class="label">WebSockets</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="fetch">
-          <span class="label">Fetch API</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="broadcastChannel">
-          <span class="label">BroadcastChannel</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="webTransport">
-          <span class="label">WebTransport</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+const byId = id => document.getElementById(id);
+const element = (tag, attributes, ...children) => {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+};
+const passes = test => { try { return Boolean(test()); } catch { return false; } };
 
-    <section>
-      <h2>Device APIs</h2>
-      <ul>
-        <li id="geolocation">
-          <span class="label">Geolocation</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="notifications">
-          <span class="label">Notifications API</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="vibration">
-          <span class="label">Vibration API</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="battery">
-          <span class="label">Battery Status API</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="deviceOrientation">
-          <span class="label">Device Orientation</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="deviceMotion">
-          <span class="label">Device Motion</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
+const counts = {all: 0, supported: 0, missing: 0};
+const report = [];
 
-    <section>
-      <h2>Additional Features</h2>
-      <ul>
-        <li id="cookiesEnabled">
-          <span class="label">Cookies Enabled</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="doNotTrack">
-          <span class="label">Do Not Track</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="onLine">
-          <span class="label">Online Status</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="languages">
-          <span class="label">Languages</span>
-          <span class="value loading">Testing...</span>
-        </li>
-        <li id="webGL_extensions">
-          <span class="label">WebGL Extensions Available</span>
-          <span class="value loading">Testing...</span>
-        </li>
-      </ul>
-    </section>
-  </main>
+for (const [title, tests] of Object.entries(groups)) {
+  const list = element('ul', {role: 'list'});
+  let supported = 0;
+  report.push('', title);
+  for (const [name, test] of Object.entries(tests)) {
+    const ok = passes(test);
+    if (ok) supported++;
+    list.append(element('li', {'data-state': ok ? 'supported' : 'missing'}, name, ' ', element('span', {}, ok ? 'Supported' : 'Missing')));
+    report.push(`  [${ok ? 'x' : ' '}] ${name}`);
+  }
+  counts.all += list.children.length;
+  counts.supported += supported;
+  byId('results').append(element('section', {},
+    element('h2', {}, title, ' ', element('span', {}, `${supported} of ${list.children.length}`)), list));
+}
+counts.missing = counts.all - counts.supported;
 
-  <script>
-    // Basic Information
-    document.getElementById('userAgent').textContent = navigator.userAgent;
-    
-    // Enhanced platform detection
-    let platformText = navigator.platform;
-    // Try to detect Apple Silicon
-    if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 0) {
-      platformText += ' (likely iPad)';
-    } else if (navigator.platform === 'MacIntel') {
-      // Check if it might be Apple Silicon - this is a heuristic
-      const canvas = document.createElement('canvas');
-      const gl = canvas.getContext('webgl');
-      if (gl) {
-        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-        if (debugInfo) {
-          const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
-          if (renderer.includes('Apple') && !renderer.includes('Intel')) {
-            platformText += ' (Apple Silicon)';
-          }
-        }
-      }
-    }
-    document.getElementById('platform').textContent = platformText;
-    document.getElementById('screen').innerHTML = `${screen.width}&#215;${screen.height}`;
-    document.getElementById('viewport').innerHTML = `${window.innerWidth}&#215;${window.innerHeight}`;
-    document.getElementById('pixelRatio').textContent = window.devicePixelRatio || 1;
-    document.getElementById('touch').textContent = 'ontouchstart' in window ? 'Yes' : 'No';
-    document.getElementById('cores').textContent = navigator.hardwareConcurrency || 'Unknown';
-    document.getElementById('memory').textContent = navigator.deviceMemory ? `${navigator.deviceMemory} GB` : 'Unknown';
-    document.getElementById('maxTouchPoints').textContent = navigator.maxTouchPoints || 0;
-    
-    // Connection
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    document.getElementById('connection').textContent = conn ? 
-      `${conn.effectiveType || 'Unknown'} ${conn.downlink ? `(${conn.downlink} Mbps)` : ''}` : 'Unknown';
+const percent = Math.floor(counts.supported / counts.all * 100);
+const tally = `${counts.supported} of ${counts.all}`;
+byId('percent').textContent = `${percent}%`;
+byId('tally').textContent = tally;
+byId('ring').setAttribute('stroke-dasharray', `${percent} 100`);
 
-    function testCapability(id, test, getDetails = null) {
-      const element = document.getElementById(id);
-      if (!element) return;
+const matches = query => matchMedia(`(${query})`).matches;
+const readEnvironment = () => ({
+  'Viewport': `${innerWidth} × ${innerHeight}`,
+  'Pixel ratio': `${Number(devicePixelRatio.toFixed(2))}×`,
+  'Color scheme': matches('prefers-color-scheme: dark') ? 'Dark' : 'Light',
+  'Motion': matches('prefers-reduced-motion: reduce') ? 'Reduced' : 'Full',
+  'Contrast': matches('forced-colors: active') ? 'Forced colors' : matches('prefers-contrast: more') ? 'More' : 'Standard',
+  'Pointer': matches('pointer: fine') ? 'Fine' : matches('pointer: coarse') ? 'Coarse' : 'None',
+  'Touch points': navigator.maxTouchPoints,
+  'Color gamut': matches('color-gamut: rec2020') ? 'Rec. 2020' : matches('color-gamut: p3') ? 'Display P3' : 'sRGB',
+  'Dynamic range': matches('dynamic-range: high') ? 'HDR' : 'Standard',
+  'Language': navigator.language,
+  'CPU threads': navigator.hardwareConcurrency ?? 'Unknown',
+  'Secure context': isSecureContext ? 'Yes' : 'No',
+  'User agent': navigator.userAgent,
+});
+const renderEnvironment = () => byId('environment').replaceChildren(
+  ...Object.entries(readEnvironment()).map(([term, value]) =>
+    element('div', {'data-term': term}, element('dt', {}, term), element('dd', {}, value))));
+renderEnvironment();
+addEventListener('resize', renderEnvironment);
 
-      let result;
-      try {
-        result = test();
-      } catch(e) {
-        result = false;
-      }
+const filter = byId('filter');
+const results = byId('results');
+const applyFilter = () => results.dataset.filter = filter.querySelector(':checked').value;
+for (const radio of filter.elements) radio.labels[0].append(` ${counts[radio.value]}`);
+filter.addEventListener('change', () => {
+  const scrolledPastStart = results.getBoundingClientRect().top < 0;
+  applyFilter();
+  if (scrolledPastStart) results.scrollIntoView();
+});
+applyFilter();
 
-      const supported = !!result;
-
-      element.classList.remove('loading');
-      element.classList.add(supported ? 'supported' : 'not-supported');
-
-      const valueElement = element.querySelector('.value');
-      const status = `<span class="status ${supported ? 'yes' : 'no'}">${supported ? 'YES' : 'NO'}</span>`;
-
-      if (getDetails && supported) {
-        const details = getDetails();
-        valueElement.innerHTML = `${status}${details ? `<span class="detail-text">${details}</span>` : ''}`;
-      } else {
-        valueElement.innerHTML = status;
-      }
-      
-      return supported;
-    }
-
-    // WebCodecs
-    testCapability('videoEncoder', () => typeof VideoEncoder !== 'undefined');
-    testCapability('videoDecoder', () => typeof VideoDecoder !== 'undefined');
-    testCapability('audioEncoder', () => typeof AudioEncoder !== 'undefined');
-    testCapability('audioDecoder', () => typeof AudioDecoder !== 'undefined');
-    testCapability('encodedVideoChunk', () => typeof EncodedVideoChunk !== 'undefined');
-    testCapability('encodedAudioChunk', () => typeof EncodedAudioChunk !== 'undefined');
-
-    // WebRTC
-    testCapability('rtcPeerConnection', () => 
-      typeof RTCPeerConnection !== 'undefined' || 
-      typeof webkitRTCPeerConnection !== 'undefined'
-    );
-    testCapability('getUserMedia', () => 
-      navigator.mediaDevices && navigator.mediaDevices.getUserMedia
-    );
-    testCapability('getDisplayMedia', () => 
-      navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia
-    );
-    testCapability('dataChannel', () => {
-      try {
-        const pc = new (RTCPeerConnection || webkitRTCPeerConnection)();
-        const dc = pc.createDataChannel('test');
-        pc.close();
-        return true;
-      } catch(e) {
-        return false;
-      }
-    });
-    testCapability('rtcRtpTransceiver', () => typeof RTCRtpTransceiver !== 'undefined');
-
-    // Media & Video
-    testCapability('mediaSource', () => typeof MediaSource !== 'undefined');
-    testCapability('mediaRecorder', () => typeof MediaRecorder !== 'undefined');
-    testCapability('videoElement', () => {
-      const v = document.createElement('video');
-      return !!(v.canPlayType && v.canPlayType('video/mp4').replace(/no/, ''));
-    });
-    testCapability('pictureInPicture', () => 'pictureInPictureEnabled' in document);
-    testCapability('imageCapture', () => typeof ImageCapture !== 'undefined');
-
-    // Graphics
-    testCapability('canvas', () => {
-      const c = document.createElement('canvas');
-      return !!(c.getContext && c.getContext('2d'));
-    });
-    
-    testCapability('webgl', () => {
-      try {
-        const canvas = document.createElement('canvas');
-        return !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
-      } catch(e) {
-        return false;
-      }
-    }, () => {
-      try {
-        const canvas = document.createElement('canvas');
-        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-        return gl ? gl.getParameter(gl.VERSION) : '';
-      } catch(e) {
-        return '';
-      }
-    });
-    
-    testCapability('webgl2', () => {
-      try {
-        const canvas = document.createElement('canvas');
-        return !!canvas.getContext('webgl2');
-      } catch(e) {
-        return false;
-      }
-    });
-    
-    testCapability('webgpu', () => 'gpu' in navigator);
-    testCapability('offscreenCanvas', () => typeof OffscreenCanvas !== 'undefined');
-
-    // Audio
-    testCapability('audioContext', () => 
-      typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined'
-    );
-    testCapability('audioWorklet', () => {
-      try {
-        const AC = AudioContext || webkitAudioContext;
-        const ctx = new AC();
-        const result = 'audioWorklet' in ctx;
-        ctx.close();
-        return result;
-      } catch(e) {
-        return false;
-      }
-    });
-    testCapability('audioElement', () => {
-      const a = document.createElement('audio');
-      return !!(a.canPlayType && a.canPlayType('audio/mpeg').replace(/no/, ''));
-    });
-
-    // Workers & Performance
-    testCapability('webWorkers', () => typeof Worker !== 'undefined');
-    testCapability('sharedWorkers', () => typeof SharedWorker !== 'undefined');
-    testCapability('serviceWorker', () => 'serviceWorker' in navigator);
-    testCapability('webAssembly', () => typeof WebAssembly !== 'undefined');
-    testCapability('simd', () => {
-      try {
-        return typeof WebAssembly !== 'undefined' && 
-               WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]));
-      } catch(e) {
-        return false;
-      }
-    });
-
-    // Storage
-    testCapability('localStorage', () => {
-      try {
-        return 'localStorage' in window && window.localStorage !== null;
-      } catch(e) {
-        return false;
-      }
-    });
-    testCapability('sessionStorage', () => {
-      try {
-        return 'sessionStorage' in window && window.sessionStorage !== null;
-      } catch(e) {
-        return false;
-      }
-    });
-    testCapability('indexedDB', () => 'indexedDB' in window);
-    testCapability('cacheAPI', () => 'caches' in window);
-    testCapability('fileSystem', () => 'showOpenFilePicker' in window);
-
-    // Network
-    testCapability('webSockets', () => typeof WebSocket !== 'undefined');
-    testCapability('fetch', () => typeof fetch !== 'undefined');
-    testCapability('broadcastChannel', () => typeof BroadcastChannel !== 'undefined');
-    testCapability('webTransport', () => typeof WebTransport !== 'undefined');
-
-    // Device APIs
-    testCapability('geolocation', () => 'geolocation' in navigator);
-    testCapability('notifications', () => 'Notification' in window);
-    testCapability('vibration', () => 'vibrate' in navigator);
-    testCapability('battery', () => 'getBattery' in navigator);
-    testCapability('deviceOrientation', () => 'DeviceOrientationEvent' in window);
-    testCapability('deviceMotion', () => 'DeviceMotionEvent' in window);
-
-    // Additional
-    testCapability('webGL_extensions', () => {
-      try {
-        const canvas = document.createElement('canvas');
-        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-        return gl ? gl.getSupportedExtensions().length : 0;
-      } catch(e) {
-        return 0;
-      }
-    }, () => {
-      try {
-        const canvas = document.createElement('canvas');
-        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-        const count = gl ? gl.getSupportedExtensions().length : 0;
-        return count > 0 ? `(${count} available)` : '';
-      } catch(e) {
-        return '';
-      }
-    });
-    
-    testCapability('cookiesEnabled', () => navigator.cookieEnabled);
-    
-    const dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-    document.getElementById('doNotTrack').classList.add(dnt === '1' ? 'supported' : 'not-supported');
-    document.getElementById('doNotTrack').querySelector('.value').innerHTML = 
-      `<span class="status ${dnt === '1' ? 'yes' : 'no'}">${dnt === '1' ? 'ENABLED' : 'DISABLED'}</span>`;
-    
-    document.getElementById('languages').classList.add('supported');
-    document.getElementById('languages').querySelector('.value').textContent = navigator.languages?.join(', ') || navigator.language || 'Unknown';
-    
-    document.getElementById('onLine').classList.add(navigator.onLine ? 'supported' : 'not-supported');
-    document.getElementById('onLine').querySelector('.value').innerHTML = 
-      `<span class="status ${navigator.onLine ? 'yes' : 'no'}">${navigator.onLine ? 'ONLINE' : 'OFFLINE'}</span>`;
-  </script>
+const copyButton = byId('copy');
+const showCopyState = (label, announcement) => {
+  copyButton.textContent = label;
+  byId('copy-status').textContent = announcement;
+};
+let resetTimer;
+copyButton.addEventListener('click', async () => {
+  const text = [
+    document.title, new Date().toLocaleDateString(), `Score: ${percent}% (${tally} features supported)`, '',
+    ...Object.entries(readEnvironment()).map(([term, value]) => `${term}: ${value}`),
+    ...report,
+  ].join('\n');
+  byId('copy-status').textContent = '';
+  try {
+    await navigator.clipboard.writeText(text);
+    showCopyState('✓ Copied', 'Report copied');
+  } catch {
+    showCopyState('Copy failed', 'Copying is blocked in this view');
+  }
+  clearTimeout(resetTimer);
+  resetTimer = setTimeout(showCopyState, 2000, 'Copy report', '');
+});
+</script>
 </body>
 </html>
